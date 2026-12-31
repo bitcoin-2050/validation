@@ -1,0 +1,43 @@
+# Dependency policy: licenses compatible with the AGPL-3.0, crates.io only, known
+# vulnerabilities refused.
+# The library depends on our own crates and on libsecp256k1; the rest serves the tests.
+
+[graph]
+all-features = true
+
+[advisories]
+# Every RustSec advisory fails the check unless it is listed here with a reason.
+ignore = []
+yanked = "deny"
+
+[licenses]
+include-dev = true
+# An allowed license that no crate uses is an error, so that the list only grows on purpose.
+unused-allowed-license = "deny"
+unused-license-exception = "deny"
+allow = [
+    # This crate and the ones it is built on.
+    "AGPL-3.0-or-later",
+    "Apache-2.0",
+    "MIT",
+    # libsecp256k1 for Rust, and rust-bitcoin, a reference of the tests.
+    "CC0-1.0",
+]
+exceptions = [
+    # hex_lit (a dependency of rust-bitcoin, so of the tests only) is MITNFA: the MIT text
+    # plus one clause, that a substantially modified redistribution must not keep the
+    # original author's bug-report addresses.
+    { crate = "hex_lit", allow = ["MITNFA"] },
+]
+confidence-threshold = 0.93
+
+[bans]
+# The shipped graph (dev-dependencies aside, cargo-deny's default) has no duplicate version.
+multiple-versions = "deny"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

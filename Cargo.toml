@@ -1,0 +1,80 @@
+[package]
+name = "bitcoin2050-validation"
+version = "1.0.0"
+description = "Is this block valid? The rules of Bitcoin on whole blocks and whole chains, on all the cores of the machine."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-or-later"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/validation"
+readme = "README.md"
+keywords = ["bitcoin", "block", "consensus", "validation", "node"]
+categories = ["cryptography::cryptocurrencies"]
+include = ["/src/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+[features]
+# Chains generated from a seed, for the tests of the programs built on this crate. Not stable.
+test-support = []
+
+[dependencies]
+# Blocks, transactions and their hashes.
+bitcoin2050-primitives = "1.0.0"
+# The heights where each rule starts, the proof of work, the subsidy.
+bitcoin2050-consensus = "1.0.0"
+# Whether an input may spend a coin.
+bitcoin2050-script = "1.0.0"
+# What a block does to the set of unspent coins.
+bitcoin2050-utxo-store = "1.0.0"
+# The blocks a node keeps on disk.
+bitcoin2050-block-files = "1.0.0"
+
+[dev-dependencies]
+# The generated chains of `test_support`.
+bitcoin2050-validation = { path = ".", features = ["test-support"] }
+# Signs and mines the chains of the tests, so that an error here cannot hide in them.
+bitcoin = "0.32"
+
+[[bench]]
+name = "speed"
+harness = false
+
+# The tests validate hundreds of chains: optimised, they take seconds, and overflow checks stay on.
+[profile.test]
+opt-level = 2
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers.
+[workspace]
+members = ["."]
+exclude = ["fuzz", "comparison"]

@@ -1,0 +1,58 @@
+[package]
+name = "bitcoin2050-validation-comparison"
+version = "0.0.0"
+description = "bitcoin2050-validation beside the library nodes run: the same blocks, the same verdicts, and the time each takes."
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+bitcoin2050-validation = { path = ".." }
+bitcoin2050-block-files = "1.0.0"
+bitcoin2050-consensus = "1.0.0"
+bitcoin2050-primitives = "1.0.0"
+# For the chains of `../tests/support`.
+bitcoin2050-script = "1.0.0"
+# Writes the coins that a block spent as nodes keep them.
+bitcoin2050-swiftsync = "1.0.0"
+bitcoin2050-utxo-store = "1.0.0"
+# Signs and mines the chains.
+bitcoin = "0.32"
+# The code ours is compared with. Building it needs a C++ compiler and its build tools.
+bitcoinkernel = "=0.3.2"
+
+# A workspace of its own: nobody needs that compiler to use or test the crate.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
