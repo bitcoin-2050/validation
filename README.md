@@ -1,5 +1,7 @@
 # bitcoin2050-validation
 
+[![tests](https://github.com/bitcoin-2050/validation/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/validation/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-validation)](https://crates.io/crates/bitcoin2050-validation) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-validation)](https://docs.rs/bitcoin2050-validation) [![license](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](https://github.com/bitcoin-2050/validation/blob/main/LICENSE)
+
 ![bitcoin2050-validation applies the rules of Bitcoin to a block, on all the cores of your machine, and keeps its coins or says why it is refused.](https://bitcoin2050.org/pictures/validation/cover.svg)
 
 Is this block valid? This crate applies the rules of Bitcoin to whole blocks and to whole chains, on all the cores of your machine, and keeps the coins they leave. A refusal comes with the reason that nodes give.
